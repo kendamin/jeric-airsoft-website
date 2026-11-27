@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeric Airsoft Hobby Shop 2.0 · Davao City</title>
+<meta name="description" content="Airsoft replicas, GBB pistols, rifles, BBs, gas, optics and upgrade parts in Davao City. Message to order, shipped nationwide.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0D10">
+<meta property="og:title" content="Jeric Airsoft Hobby Shop 2.0">
+<meta property="og:description" content="Airsoft replicas, parts and gear in Davao City. Message to order, shipped nationwide.">
+<meta property="og:image" content="https://kendamin.github.io/jeric-airsoft-website/assets/wall-1600.webp">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/wall-900.webp" imagesrcset="assets/wall-900.webp 900w, assets/wall-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D10; --panel:#13171C; --panel-2:#1A2027; --line:#28313B;
+    --ink:#EEF1F4; --muted:#93A0AD; --blue:#72B8F6; --blue-ink:#06111C;
+    --topo:rgba(114,184,246,.075);
+    --display:"Barlow Condensed",system-ui,sans-serif; --text:"Barlow",system-ui,sans-serif; --hud:"Chakra Petch",ui-monospace,monospace;
+    --r:18px; --gut:clamp(16px,4vw,48px);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+  h2{font-size:clamp(44px,7vw,96px)}
+  p{text-wrap:pretty}
+  .hud{font-family:var(--hud);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:var(--blue-ink);padding:10px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  #topo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--text);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,transform .2s;touch-action:manipulation}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-blue{background:var(--blue);color:var(--blue-ink)}
+  .btn-blue:hover{background:#9CCDF9}
+  .btn-ghost{border-color:#3A4552;color:var(--ink);background:rgba(11,13,16,.4)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* header */
+  .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);transition:background-color .3s,border-color .3s;border-bottom:1px solid transparent}
+  .top.solid{background:rgba(11,13,16,.86);backdrop-filter:blur(10px);border-color:var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:40px;height:40px}
+  .brand b{font:800 20px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+  .brand small{display:block;font:500 11px/1.2 var(--hud);letter-spacing:.16em;color:var(--muted)}
+  .nav{display:flex;gap:24px;align-items:center}
+  .nav a{text-decoration:none;font-weight:600;font-size:15px;color:#C9D1D9}
+  .nav a:hover{color:var(--blue)}
+  .top .btn{min-height:42px;padding:0 18px;font-size:15px}
+  @media (max-width:860px){.nav a:not(.btn){display:none}}
+
+  /* ---------- the scope (signature) ---------- */
+  .scope{height:270svh;position:relative}
+  .scope-stage{position:sticky;top:0;height:100svh;overflow:hidden;--x:64%;--y:40%;--rad:24vmin;--z:1.9;--ret:1}
+  .plate,.lens{position:absolute;inset:0}
+  .plate img,.lens img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .plate img{filter:brightness(.32) saturate(.6) blur(5px);transform:scale(1.08)}
+  .lens{clip-path:circle(var(--rad) at var(--x) var(--y))}
+  .lens img{transform:scale(var(--z));transform-origin:var(--x) var(--y);filter:contrast(1.05) brightness(.92)}
+  .scope-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,13,16,.6),transparent 20%,transparent 50%,rgba(11,13,16,.9)),linear-gradient(90deg,rgba(11,13,16,.78),rgba(11,13,16,.35) 46%,transparent 68%)}
+  @media (max-width:700px){.scope-stage::after{background:linear-gradient(180deg,rgba(11,13,16,.6),transparent 18%,transparent 36%,rgba(11,13,16,.94) 72%)}}
+  .reticle{position:absolute;left:var(--x);top:var(--y);width:calc(var(--rad)*2);height:calc(var(--rad)*2);translate:-50% -50%;opacity:var(--ret);pointer-events:none;z-index:1}
+  .reticle svg{width:100%;height:100%;overflow:visible}
+  .reticle .ring{fill:none;stroke:#0B0D10;stroke-width:14}
+  .reticle .ring2{fill:none;stroke:var(--blue);stroke-width:1.2;opacity:.8}
+  .reticle line,.reticle .tick{stroke:#E8EEF3;stroke-width:1.1;vector-effect:non-scaling-stroke}
+  .reticle .dot{fill:var(--blue)}
+  .readout{position:absolute;z-index:2;display:grid;gap:4px;opacity:var(--ret)}
+  .readout b{font:600 22px/1 var(--hud);color:var(--ink);letter-spacing:.06em}
+  .ro-1{right:var(--gut);top:96px;text-align:right}
+  .ro-2{right:var(--gut);top:160px;text-align:right}
+  .hero-copy{position:absolute;z-index:3;left:var(--gut);right:var(--gut);bottom:clamp(28px,7vh,72px);display:grid;gap:18px;max-width:780px}
+  .hero-copy h1{font-size:clamp(54px,10vw,148px)}
+  .hero-copy h1 span{display:block;color:var(--blue)}
+  .hero-copy p{font-size:clamp(17px,1.6vw,20px);color:#D3DAE1;max-width:36ch}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .tag{display:inline-flex;align-items:center;gap:8px;width:max-content;background:rgba(11,13,16,.6);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  @media (max-width:700px){
+    .scope{height:230svh}
+    .scope-stage{--x:50%;--y:32%}
+    .ro-2{display:none}
+    .ro-1{top:84px}
+    .plate img,.lens img{object-position:62% 40%}
+  }
+
+  /* bio strip */
+  .creed{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,100px)}
+  .creed blockquote{font:700 clamp(30px,4.4vw,60px)/1.06 var(--display);text-transform:uppercase;max-width:22ch}
+  .creed blockquote em{font-style:normal;color:var(--blue)}
+  .creed-meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:36px}
+  .creed-meta div{display:grid;gap:2px}
+  .creed-meta b{font:700 30px/1 var(--display)}
+
+  /* categories */
+  .cats{padding:40px 0 clamp(80px,10vw,130px)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
+  .sec-head p{max-width:42ch;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+  .card figure{position:relative;aspect-ratio:4/3;overflow:hidden;margin:0}
+  .card figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .card figure::before,.card figure::after{content:"";position:absolute;z-index:1;width:28px;height:28px;border:2px solid var(--blue);opacity:0;transition:inset .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .card figure::before{inset:6px auto auto 6px;border-right:0;border-bottom:0}
+  .card figure::after{inset:auto 6px 6px auto;border-left:0;border-top:0}
+  .card .lock{position:absolute;z-index:1;left:14px;bottom:12px;opacity:0;transition:opacity .3s .15s;background:rgba(11,13,16,.7);padding:4px 8px;border-radius:6px;color:var(--blue)}
+  .card-body{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+  .card h3{font-size:30px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card a{margin-top:6px;font-weight:700;color:var(--blue);text-decoration:none;display:inline-flex;gap:8px;align-items:center;width:max-content;min-height:44px}
+  .card a::after{content:"";position:absolute;inset:0;z-index:2}
+  .card:hover figure img,.card:focus-within figure img{transform:scale(1.08)}
+  .card:hover figure::before,.card:focus-within figure::before{inset:16px auto auto 16px;opacity:1}
+  .card:hover figure::after,.card:focus-within figure::after{inset:auto 16px 16px auto;opacity:1}
+  .card:hover .lock,.card:focus-within .lock{opacity:1}
+
+  /* the wall */
+  .wall{padding:clamp(70px,9vw,120px) 0;background:linear-gradient(180deg,transparent,rgba(19,23,28,.85) 18%,rgba(19,23,28,.85) 82%,transparent)}
+  .wall-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+  @media (max-width:860px){.wall-grid{grid-template-columns:1fr}}
+  .wall-photo{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+  .wall-photo img{width:100%;aspect-ratio:1386/1748;object-fit:cover;max-height:86svh}
+  .pin{position:absolute;left:var(--px);top:var(--py);width:34px;height:34px;translate:-50% -50%;border-radius:50%;border:2px solid var(--blue);background:rgba(11,13,16,.55);display:grid;place-items:center;color:var(--blue);font:600 13px/1 var(--hud);cursor:pointer;transition:transform .25s,background-color .25s}
+  .pin::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--blue);opacity:0}
+  .pin.on{background:var(--blue);color:var(--blue-ink);transform:scale(1.15)}
+  .spots{list-style:none;padding:0;display:grid;gap:2px;margin-top:28px;counter-reset:s}
+  .spots button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:14px 12px;border-radius:12px;cursor:pointer}
+  .spots button:hover,.spots button.on{background:var(--panel-2)}
+  .spots button:focus-visible{outline:3px solid var(--blue)}
+  .spots i{font:600 13px/34px var(--hud);font-style:normal;text-align:center;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;color:var(--blue)}
+  .spots b{display:block;font:700 22px/1.1 var(--display);text-transform:uppercase}
+  .spots span{color:var(--muted);font-size:15px}
+
+  /* rail */
+  .units{padding:clamp(70px,9vw,120px) 0 30px}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,26vw,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 18px;scroll-padding-inline:var(--gut);scrollbar-width:thin;scrollbar-color:#3A4552 transparent;overscroll-behavior-x:contain}
+  .rail button{all:unset;cursor:zoom-in;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:var(--panel)}
+  .rail button:focus-visible{outline:3px solid var(--blue)}
+  .rail img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .rail button:hover img{transform:scale(1.05)}
+  .rail-note{margin-top:8px}
+
+  /* nationwide */
+  .trust{padding:clamp(70px,9vw,120px) 0}
+  .trust-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+  @media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+  .trust p{color:var(--muted);margin-top:18px;max-width:44ch}
+  .dest{list-style:none;padding:0;margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .dest li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:700 22px/1.1 var(--display);text-transform:uppercase}
+  .dest li span{font:500 12px/1.9 var(--hud);letter-spacing:.14em;color:var(--muted)}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mosaic button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line)}
+  .mosaic button:focus-visible{outline:3px solid var(--blue)}
+  .mosaic button:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .mosaic img{width:100%;height:100%;object-fit:cover}
+
+  /* order steps */
+  .how{padding:clamp(60px,8vw,110px) 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;list-style:none;padding:0}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:10px}
+  .steps b{font:700 28px/1 var(--display);text-transform:uppercase}
+  .steps span{color:var(--muted)}
+  .steps svg{width:30px;height:30px;color:var(--blue)}
+
+  /* visit */
+  .visit{padding:clamp(60px,8vw,110px) 0}
+  .visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+  @media (max-width:860px){.visit-grid{grid-template-columns:1fr}}
+  .info{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:22px;align-content:start}
+  .info dl{display:grid;gap:18px}
+  .info dt{margin-bottom:4px}
+  .info dd{margin:0;font-size:18px;font-weight:600}
+  .info dd a{text-decoration-color:#3A4552;text-underline-offset:4px}
+  .info .row{display:flex;flex-wrap:wrap;gap:10px}
+  .counter-photo{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:280px}
+  .counter-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* close */
+  .close{position:relative;padding:clamp(100px,14vw,180px) 0;text-align:left;overflow:hidden}
+  .close h2{font-size:clamp(60px,11vw,170px);max-width:10ch}
+  .close h2 span{color:var(--blue)}
+  .close p{margin:22px 0 30px;color:#C9D1D9;max-width:40ch;font-size:19px}
+  .close .cross{position:absolute;right:calc(-1 * clamp(80px,12vw,180px));top:50%;translate:0 -50%;width:clamp(320px,44vw,640px);opacity:.35;pointer-events:none}
+  .legal{display:flex;gap:10px;align-items:flex-start;margin-top:30px;max-width:56ch;font-size:14px;color:var(--muted);border-left:3px solid var(--blue);padding:6px 0 6px 12px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+  footer a{color:#C9D1D9}
+
+  /* phone action bar */
+  .dock{display:none}
+  @media (max-width:700px){
+    .dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,13,16,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+    .dock a{min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid #3A4552}
+    .dock a:first-child{background:var(--blue);color:var(--blue-ink);border:0}
+    .dock svg{width:18px;height:18px}
+    footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+    .top .btn{display:none}
+  }
+
+  /* dialogs */
+  .msg{margin:auto;border:1px solid var(--line);padding:0;border-radius:18px;width:min(420px,calc(100dvw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .msg:modal{overscroll-behavior:contain}
+  .msg::backdrop{background:rgba(0,0,0,.78)}
+  .msg-inner{padding:24px 22px 22px;display:grid;gap:12px}
+  .msg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .msg h2{font-size:34px}
+  .msg-head p{color:var(--muted);font-size:14px;margin-top:6px}
+  .msg-close{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #3A4552;background:var(--panel-2);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+  .msg .btn{justify-content:center;width:100%}
+  .msg-note{font-size:14px;background:var(--panel-2);border-left:3px solid var(--blue);border-radius:8px;padding:10px 12px;line-height:1.45;display:grid;gap:4px}
+  .msg-note-small{font-size:12px;color:var(--muted)}
+  .msg-legal{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .msg [hidden]{display:none}
+  @media (max-width:600px){
+    .msg:modal{margin:auto auto 0;width:100dvw;max-width:100dvw;border-radius:18px 18px 0 0;border-width:1px 0 0}
+    .msg-inner{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  }
+  .lightbox{margin:auto;padding:0;border:0;background:none;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:visible}
+  .lightbox::backdrop{background:rgba(0,0,0,.92)}
+  .lightbox img{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);width:auto;height:auto;border-radius:10px}
+  .lightbox button{position:absolute;top:10px;right:10px;z-index:1;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:var(--blue-ink);font-size:22px;font-weight:800;cursor:pointer}
+
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth}
+    .pin::after{animation:ping 2.4s ease-out infinite}
+    @keyframes ping{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+    @supports (animation-timeline: view()){
+      .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+      @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+      .grid .card:nth-child(3n+2){animation-range:entry 8% entry 55%}
+      .grid .card:nth-child(3n){animation-range:entry 16% entry 65%}
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scope{height:auto}
+    .scope-stage{--rad:150vmax;--z:1;--ret:0}
+    .reticle,.readout{display:none}
+  }
+</style>
+<!-- GoatCounter: counts visits and Message/Call/Book taps (dashboard: kenabuda.goatcounter.com) -->
+<script data-goatcounter="https://kenabuda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('a, button');
+  if (!el || !window.goatcounter || !window.goatcounter.count) return;
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').trim().toLowerCase();
+  var kind =
+    /^fb-messenger:|m\.me\/|messenger\.com/.test(href) ? 'Message' :
+    /^tel:/.test(href) ? 'Call' :
+    /^sms:/.test(href) ? 'Text' :
+    /wa\.me\//.test(href) ? 'WhatsApp' :
+    /google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google/.test(href) ? 'Directions' :
+    /shopee\.|lazada\./.test(href) ? 'Shop' :
+    /instagram\.com/.test(href) ? 'Instagram' :
+    /facebook\.com/.test(href) ? 'Facebook' :
+    /book|reserve|trial|inquire|inquiry/.test(text) ? 'Book' :
+    /^message|messenger/.test(text) ? 'Message' : '';
+  if (!kind) return;
+  var site = location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '') || 'home';
+  var popup = el.closest('dialog') ? ' (popup)' : '';
+  window.goatcounter.count({ path: site + ': ' + kind + popup, title: text.slice(0, 60), event: true });
+}, true);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="topo" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="Jeric Airsoft Hobby Shop 2.0, back to top">
+    <img src="assets/logo-192.webp" alt="" width="40" height="40">
+    <span><b>Jeric Airsoft</b><small>Hobby Shop 2.0 · Davao</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#gear">Gear</a>
+    <a href="#wall">The shop</a>
+    <a href="#nationwide">Nationwide</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn-blue" href="https://m.me/61560961873194" target="_blank" rel="noopener">Message to order</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Signature: scope-in. The shop wall is seen through a scope that opens to full frame as you scroll. -->
+  <section class="scope" id="scope" aria-label="Intro">
+    <div class="scope-stage" id="stage">
+      <div class="plate" aria-hidden="true">
+        <img src="assets/wall-900.webp" srcset="assets/wall-900.webp 900w, assets/wall-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="906">
+      </div>
+      <div class="lens">
+        <img src="assets/wall-900.webp" srcset="assets/wall-900.webp 900w, assets/wall-1600.webp 1600w" sizes="100vw" alt="The Jeric Airsoft shop wall: rifles on a white slatwall above a glass counter of GBB pistols, optics and BBs" width="1600" height="906" fetchpriority="high">
+      </div>
+      <div class="reticle" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200">
+          <circle class="ring" r="100"/><circle class="ring2" r="97"/>
+          <line x1="-97" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="97" y2="0"/>
+          <line x1="0" y1="-97" x2="0" y2="-14"/><line x1="0" y1="14" x2="0" y2="97"/>
+          <g class="tick"><line x1="-60" y1="-3" x2="-60" y2="3"/><line x1="-40" y1="-3" x2="-40" y2="3"/><line x1="-25" y1="-3" x2="-25" y2="3"/><line x1="25" y1="-3" x2="25" y2="3"/><line x1="40" y1="-3" x2="40" y2="3"/><line x1="60" y1="-3" x2="60" y2="3"/>
+          <line x1="-3" y1="25" x2="3" y2="25"/><line x1="-4" y1="40" x2="4" y2="40"/><line x1="-5" y1="60" x2="5" y2="60"/></g>
+          <circle class="dot" r="1.6"/>
+        </svg>
+      </div>
+      <div class="readout ro-1" aria-hidden="true"><span class="hud">Mag</span><b id="mag">6.0×</b></div>
+      <div class="readout ro-2" aria-hidden="true"><span class="hud">Davao City</span><b>7.07°N 125.61°E</b></div>
+
+      <div class="hero-copy">
+        <span class="tag hud"><i></i>Airsoft hobby shop · Davao City</span>
+        <h1>Jeric Airsoft <span>Hobby Shop 2.0</span></h1>
+        <p>GBB pistols, rifles, BBs, gas, optics and upgrade parts. Message us to order, pick up at the shop or have it shipped nationwide.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-blue" href="https://m.me/61560961873194" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Message to order</a>
+          <a class="btn btn-ghost" href="#gear">See the gear</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="creed">
+    <div class="wrap rise">
+      <p class="hud" style="margin-bottom:18px">Shop motto</p>
+      <blockquote>“Teach your children to love <em>airsoft</em>, and they will never have money for drugs.”</blockquote>
+      <div class="creed-meta">
+        <div><b>8.1K</b><span class="hud">Followers on Facebook</span></div>
+        <div><b>Nationwide</b><span class="hud">Shipping from Davao</span></div>
+        <div><b>BIR</b><span class="hud">Registered business</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cats" id="gear" aria-labelledby="gear-h">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <h2 id="gear-h">On the wall</h2>
+        <p>Stock moves fast and prices change, so we don't list them here. Tap a category and message us for what's in today.</p>
+      </div>
+      <div class="grid">
+        <article class="card rise">
+          <figure><img src="assets/pistol-black-800.webp" srcset="assets/pistol-black-500.webp 500w, assets/pistol-black-800.webp 800w" sizes="(max-width:600px) 92vw, 400px" alt="A black gas blowback airsoft pistol on a white box" width="800" height="1067" loading="lazy" style="object-position:50% 40%"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>GBB pistols</h3><p>Gas blowback pistols: hi-capas, 1911s and polymer-frame types, boxed and test-ready.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="GBB pistols">Ask what's in stock →</a></div>
+        </article>
+        <article class="card rise">
+          <figure><img src="assets/rifle-tan-800.webp" srcset="assets/rifle-tan-500.webp 500w, assets/rifle-tan-800.webp 800w" sizes="(max-width:600px) 92vw, 400px" alt="A tan and black airsoft rifle in its box" width="800" height="1067" loading="lazy" style="object-position:50% 45%"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>Rifles: AEG &amp; GBBR</h3><p>Electric and gas blowback rifles, from compact builds to full-length M4 types.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="rifles (AEG and GBBR)">Ask what's in stock →</a></div>
+        </article>
+        <article class="card rise">
+          <figure><img src="assets/bbs-gas-800.webp" srcset="assets/bbs-gas-500.webp 500w, assets/bbs-gas-800.webp 800w" sizes="(max-width:600px) 92vw, 400px" alt="Bags of 0.25 gram BBs and a can of green gas beside a pistol case" width="800" height="1067" loading="lazy" style="object-position:50% 30%"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>BBs &amp; gas</h3><p>0.23 g and 0.25 g BB bags, green gas and lube, the stuff you run out of first.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="BBs and gas">Ask what's in stock →</a></div>
+        </article>
+        <article class="card rise">
+          <figure><img src="assets/optics-900.webp" alt="Red dots, holographic sights and weapon lights in the glass counter" width="900" height="314" loading="lazy"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>Optics &amp; lights</h3><p>Red dots, holo sights and high-lumen lights for your build.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="optics and lights">Ask what's in stock →</a></div>
+        </article>
+        <article class="card rise">
+          <figure><img src="assets/parts-700.webp" alt="Pegboard of springs, magazines and upgrade kits" width="700" height="770" loading="lazy" style="object-position:50% 30%"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>Parts &amp; upgrades</h3><p>Springs, upgrade kits, magazines and loaders hanging on the pegboard.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="parts and upgrades">Ask what's in stock →</a></div>
+        </article>
+        <article class="card rise">
+          <figure><img src="assets/unbox-800.webp" srcset="assets/unbox-500.webp 500w, assets/unbox-800.webp 800w" sizes="(max-width:600px) 92vw, 400px" alt="A GBB pistol in its box with BBs and accessories on the shop counter" width="800" height="1067" loading="lazy" style="object-position:50% 45%"><span class="lock hud">Ask for price</span></figure>
+          <div class="card-body"><h3>Cases &amp; extras</h3><p>Hard cases, spare mags and the little things that finish a loadout.</p><a href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="cases and extras">Ask what's in stock →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" id="wall" aria-labelledby="wall-h">
+    <div class="wrap wall-grid">
+      <div class="wall-photo rise" id="wallPhoto">
+        <img src="assets/wall-tall-900.webp" alt="Inside the shop: rifle wall, pegboard of parts, and a glass counter of pistols, optics, gas and BBs" width="900" height="1135" loading="lazy">
+        <button class="pin" style="--px:61%;--py:20%" data-spot="0" aria-label="Rifle wall">1</button>
+        <button class="pin" style="--px:13%;--py:26%" data-spot="1" aria-label="Parts and upgrades">2</button>
+        <button class="pin" style="--px:54%;--py:54%" data-spot="2" aria-label="Pistol counter">3</button>
+        <button class="pin" style="--px:61%;--py:64%" data-spot="3" aria-label="Optics and lights">4</button>
+        <button class="pin" style="--px:20%;--py:72%" data-spot="4" aria-label="Gas and lube">5</button>
+        <button class="pin" style="--px:69%;--py:91%" data-spot="5" aria-label="BBs">6</button>
+      </div>
+      <div class="rise">
+        <h2 id="wall-h">Walk the wall</h2>
+        <p style="color:var(--muted);margin-top:16px;max-width:44ch">Everything here is from the real shop floor in Davao. Tap a spot to see where it sits.</p>
+        <ul class="spots" id="spots">
+          <li><button data-spot="0"><i>1</i><span><b>Rifle wall</b>M4-type AEGs and GBBRs in black, tan and olive.</span></button></li>
+          <li><button data-spot="1"><i>2</i><span><b>Parts &amp; upgrades</b>Springs, upgrade kits, mags and BB loaders.</span></button></li>
+          <li><button data-spot="2"><i>3</i><span><b>Pistol counter</b>GBB pistols lined up on stands, ready to test.</span></button></li>
+          <li><button data-spot="3"><i>4</i><span><b>Optics &amp; lights</b>Red dots, holo sights and tactical lights.</span></button></li>
+          <li><button data-spot="4"><i>5</i><span><b>Gas &amp; lube</b>Gas cans and silicone lube for GBB care.</span></button></li>
+          <li><button data-spot="5"><i>6</i><span><b>BBs</b>0.23 g and 0.25 g bags stacked at the bottom.</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="units" aria-labelledby="units-h">
+    <div class="wrap sec-head rise">
+      <h2 id="units-h">Fresh off the counter</h2>
+      <p>Real units from recent posts. Tap to look closer.</p>
+    </div>
+    <div class="rail" tabindex="0" aria-label="Recent units, scroll sideways">
+      <button data-full="assets/hicapa-hand-800.webp"><img src="assets/hicapa-hand-500.webp" alt="Hi-capa style GBB pistol held in hand" width="500" height="553" loading="lazy"></button>
+      <button data-full="assets/pistol-black-800.webp"><img src="assets/pistol-black-500.webp" alt="Black GBB pistol on its box" width="500" height="667" loading="lazy"></button>
+      <button data-full="assets/rifle-red-800.webp"><img src="assets/rifle-red-500.webp" alt="Black rifle with a red handguard in its box" width="500" height="667" loading="lazy"></button>
+      <button data-full="assets/rifle-box-800.webp"><img src="assets/rifle-box-500.webp" alt="Black M4-type rifle in its box" width="500" height="667" loading="lazy"></button>
+      <button data-full="assets/stack-800.webp"><img src="assets/stack-500.webp" alt="Stack of boxed GBB pistols" width="500" height="667" loading="lazy"></button>
+      <button data-full="assets/rifle-tan-800.webp"><img src="assets/rifle-tan-500.webp" alt="Tan rifle in its box" width="500" height="667" loading="lazy"></button>
+      <button data-full="assets/bbs-gas-800.webp"><img src="assets/bbs-gas-500.webp" alt="BBs, green gas and a pistol in a hard case" width="500" height="667" loading="lazy"></button>
+    </div>
+    <p class="wrap hud rail-note">Units change daily. Message us for what's available now.</p>
+  </section>
+
+  <section class="trust" id="nationwide" aria-labelledby="trust-h">
+    <div class="wrap trust-grid">
+      <div class="rise">
+        <h2 id="trust-h">Salamat sa pag salig</h2>
+        <p>Every week the page fills with thank-you posts for buyers who visited the shop or had their unit shipped. A few places our units have gone recently:</p>
+        <ul class="dest">
+          <li>Palawan <span>Shipped</span></li>
+          <li>Baybay, Leyte <span>Shipped</span></li>
+          <li>Tago, Surigao del Sur <span>Shipped</span></li>
+          <li>Don Carlos, Bukidnon <span>Shipped</span></li>
+          <li>Toril, Davao City <span>Shop visit</span></li>
+        </ul>
+      </div>
+      <div class="mosaic rise">
+        <button data-full="assets/cust-5-900.webp"><img src="assets/cust-5-560.webp" alt="Customers with the shop owner in front of the rifle wall" width="560" height="420" loading="lazy"></button>
+        <button data-full="assets/cust-2-900.webp"><img src="assets/cust-2-560.webp" alt="Customer and the owner inside the shop" width="560" height="420" loading="lazy"></button>
+        <button data-full="assets/cust-4-900.webp"><img src="assets/cust-4-560.webp" alt="Customer holding his new unit with the owner" width="560" height="420" loading="lazy"></button>
+        <button data-full="assets/cust-3-900.webp"><img src="assets/cust-3-560.webp" alt="Customer visiting the shop" width="560" height="420" loading="lazy"></button>
+        <button data-full="assets/cust-6-900.webp"><img src="assets/cust-6-560.webp" alt="A family visiting the shop" width="560" height="420" loading="lazy"></button>
+        <button data-full="assets/cust-1-900.webp"><img src="assets/cust-1-560.webp" alt="Customer and owner at the counter" width="560" height="420" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="rise">How to order</h2>
+      <ol class="steps">
+        <li class="rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><b>Message us</b><span>Tell us the unit or category you want. A photo of what you saw helps.</span></li>
+        <li class="rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><b>Get price &amp; stock</b><span>We confirm what's available today and the exact price.</span></li>
+        <li class="rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Pick up or ship</b><span>Visit the shop in Davao City, or we ship it to you anywhere in the Philippines.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h" class="rise" style="margin-bottom:32px">Visit the shop</h2>
+      <div class="visit-grid">
+        <div class="info rise">
+          <dl>
+            <div><dt class="hud">Address</dt><dd>BLK 12 Lot 29, Samantha Homes, Bago Gallera, Davao City</dd></div>
+            <div><dt class="hud">Phone</dt><dd><a href="tel:+639351060518">0935 106 0518</a></dd></div>
+            <div><dt class="hud">Email</dt><dd><a href="mailto:jericbasmayor71@gmail.com">jericbasmayor71@gmail.com</a></dd></div>
+            <div><dt class="hud">Shop hours</dt><dd>Message us before you drop by.</dd></div>
+          </dl>
+          <div class="row">
+            <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&amp;query=Samantha+Homes+Bago+Gallera+Davao+City" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-ghost" href="tel:+639351060518">Call</a>
+          </div>
+        </div>
+        <div class="counter-photo rise"><img src="assets/counter-1200.webp" srcset="assets/counter-700.webp 700w, assets/counter-1200.webp 1200w" sizes="(max-width:860px) 92vw, 520px" alt="The glass counter lined with GBB pistols on stands" width="1200" height="358" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <svg class="cross" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="none" stroke="#72B8F6" stroke-width="1.2"/><line x1="-96" y1="0" x2="-12" y2="0" stroke="#EEF1F4"/><line x1="12" y1="0" x2="96" y2="0" stroke="#EEF1F4"/><line x1="0" y1="-96" x2="0" y2="-12" stroke="#EEF1F4"/><line x1="0" y1="12" x2="0" y2="96" stroke="#EEF1F4"/><circle r="1.6" fill="#72B8F6"/></svg>
+    <div class="wrap">
+      <h2 id="close-h">Found your <span>next build?</span></h2>
+      <p>Send us the unit you're eyeing. We'll reply with today's price and stock, then you pick it up or we ship it.</p>
+      <a class="btn btn-blue" href="https://m.me/61560961873194" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Message to order</a>
+      <p class="legal">Airsoft replicas for sport and hobby use. Buyers must meet age and legal requirements.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Jeric Airsoft Hobby Shop 2.0 · Davao City. Concept website.</p>
+    <p><a href="v2/">See Option B</a> · <a href="https://www.facebook.com/profile.php?id=61560961873194" target="_blank" rel="noopener">Facebook page</a> · <a href="https://kendamin.github.io/" target="_blank" rel="noopener">Watermark by Ken Abuda</a></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="https://m.me/61560961873194" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Message</a>
+  <a href="tel:+639351060518">Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Samantha+Homes+Bago+Gallera+Davao+City" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<dialog class="msg" id="msgDialog" closedby="any" aria-labelledby="msg-title">
+  <div class="msg-inner">
+    <div class="msg-head">
+      <div><h2 id="msg-title">Message Jeric Airsoft</h2><p id="msgTopic">Ask for today's price, stock or shipping.</p></div>
+      <form method="dialog"><button class="msg-close" aria-label="Close">✕</button></form>
+    </div>
+    <!-- opens the Messenger app directly (phones only; shown by the script) -->
+    <a class="btn btn-blue" id="msgApp" hidden href="fb-messenger://user-thread/61560961873194">Open Messenger app</a>
+    <a class="btn btn-ghost" href="https://m.me/61560961873194" target="_blank" rel="noopener">Message on Facebook</a>
+    <a class="btn btn-ghost" href="tel:+639351060518">Call 0935 106 0518</a>
+    <a class="btn btn-ghost" href="sms:+639351060518">Send a text</a>
+    <div class="msg-note" id="msgNote" hidden>
+      <p>See <strong>"Get the Messenger app"</strong>? Tap <strong>Open in Messenger</strong> below it instead.</p>
+      <p class="msg-note-small">Still not opening? Tap <strong>•••</strong> and choose <strong>Open in browser</strong>.</p>
+    </div>
+    <p class="msg-legal">Airsoft replicas for sport and hobby use. Buyers must meet age and legal requirements.</p>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" closedby="any" aria-label="Photo viewer">
+  <form method="dialog"><button aria-label="Close photo" autofocus>✕</button></form>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script src="assets/site.js" defer></script>
+<script src="assets/topo.js" defer></script>
+<script>
+  // Header goes solid after the scope
+  const hdr = document.getElementById("top"), scope = document.getElementById("scope");
+  new IntersectionObserver(([e]) => hdr.classList.toggle("solid", !e.isIntersecting), { rootMargin: "-90% 0px 0px 0px" }).observe(scope);
+
+  // ---- Scope-in: aperture grows and magnification drops as you scroll; on desktop it follows the pointer first.
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const st = document.getElementById("stage"), mag = document.getElementById("mag");
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const ph = innerWidth < 700;
+    let tx = ph ? 50 : 64, ty = ph ? 32 : 40, x = tx, y = ty, cx = tx, cy = ty, p = 0, on = true, raf = 0;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    if (fine) st.addEventListener("pointermove", e => { if (!Number.isFinite(e.clientX)) return; tx = e.clientX / innerWidth * 100; ty = e.clientY / innerHeight * 100; });
+    st.addEventListener("pointerleave", () => { tx = cx; ty = cy; });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) tick(); }).observe(scope);
+    const tick = () => {
+      cancelAnimationFrame(raf);
+      const r = scope.getBoundingClientRect();
+      p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      const k = ease(p), w = innerWidth, h = innerHeight;
+      const r0 = Math.min(w, h) * (w < 700 ? .34 : .24), r1 = Math.hypot(w, h) * .75;
+      const follow = Math.max(0, 1 - p * 2.2);                       // pointer influence fades as the scope opens
+      const gx = cx + (tx - cx) * follow, gy = cy + (ty - cy) * follow;
+      x += (gx - x) * .12; y += (gy - y) * .12;
+      if (!Number.isFinite(x) || !Number.isFinite(y)) { x = tx = cx; y = ty = cy; }
+      st.style.setProperty("--x", x.toFixed(2) + "%");
+      st.style.setProperty("--y", y.toFixed(2) + "%");
+      st.style.setProperty("--rad", (r0 + (r1 - r0) * k).toFixed(1) + "px");
+      st.style.setProperty("--z", (1.9 - .9 * k).toFixed(3));
+      st.style.setProperty("--ret", Math.max(0, 1 - Math.max(0, p - .45) / .35).toFixed(3));
+      mag.textContent = (6 - 5 * k).toFixed(1) + "×";
+      if (on) raf = requestAnimationFrame(tick);
+    };
+    tick();
+  })();
+
+  // ---- Walk the wall: list and pins highlight each other
+  (() => {
+    const pins = [...document.querySelectorAll(".pin")], items = [...document.querySelectorAll("#spots button")];
+    const set = i => { pins.forEach((b, k) => b.classList.toggle("on", k === i)); items.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); }); };
+    pins.forEach((b, i) => b.addEventListener("click", () => { set(i); items[i].scrollIntoView({ block: "nearest", behavior: "smooth" }); }));
+    items.forEach((b, i) => { b.addEventListener("click", () => set(i)); b.addEventListener("pointerenter", () => set(i)); });
+    set(0);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeric Airsoft Hobby Shop 2.0 · Field Manual</title>
+<meta name="description" content="Airsoft replicas, GBB pistols, rifles, BBs, gas, optics and upgrade parts in Davao City. Message to order, shipped nationwide.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2E3420">
+<meta property="og:title" content="Jeric Airsoft Hobby Shop 2.0">
+<meta property="og:description" content="Airsoft replicas, parts and gear in Davao City. Message to order, shipped nationwide.">
+<meta property="og:image" content="https://kendamin.github.io/jeric-airsoft-website/assets/wall-1600.webp">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#E7E0CC; --sand-2:#DCD3BA; --paper:#F2EDE0; --ink:#1C1E16; --ink-soft:#5A5C4C;
+    --olive:#4B5530; --olive-d:#2E3420; --olive-dd:#22271A; --blaze:#E2611F; --blaze-ink:#1C1E16;
+    --line:#BFB59B; --topo:rgba(46,52,32,.10);
+    --stencil:"Saira Stencil One",Impact,sans-serif; --text:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --gut:clamp(16px,4vw,48px);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--sand);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--stencil);font-weight:400;line-height:.92;text-transform:uppercase;text-wrap:balance;letter-spacing:.01em}
+  h2{font-size:clamp(46px,7.4vw,104px)}
+  p{text-wrap:pretty}
+  .mono{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--blaze);color:var(--blaze-ink);padding:10px 14px;border-radius:6px;z-index:100}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--blaze);outline-offset:3px}
+  #topo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:6px;font:700 16px/1 var(--text);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;touch-action:manipulation}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-blaze{background:var(--blaze);color:var(--blaze-ink)}
+  .btn-blaze:hover{background:#F07A3A}
+  .btn-line{border-color:var(--ink);color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:var(--sand)}
+  .on-dark .btn-line{border-color:var(--sand);color:var(--sand)}
+  .on-dark .btn-line:hover{background:var(--sand);color:var(--ink)}
+
+  /* header: stencil wordmark + tab strip */
+  .top{position:sticky;top:0;z-index:20;background:var(--olive-dd);color:var(--sand);border-bottom:3px solid var(--blaze)}
+  .top .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+  .brand img{width:38px;height:38px}
+  .brand b{font:400 24px/1 var(--stencil);text-transform:uppercase}
+  .tabs{display:flex;gap:2px;margin-left:auto;align-self:stretch}
+  .tabs a{display:flex;align-items:center;padding:0 14px;text-decoration:none;font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#C9C3AE;border-bottom:3px solid transparent;margin-bottom:-3px}
+  .tabs a:hover{color:var(--sand)}
+  .tabs a[aria-current]{color:var(--sand);border-bottom-color:var(--sand)}
+  .top .btn{min-height:42px;padding:0 16px;font-size:15px}
+  @media (max-width:980px){.tabs{display:none}.top .btn{margin-left:auto}}
+  @media (max-width:700px){.top .btn{display:none}}
+
+  /* hero: layered planes */
+  .hero{position:relative;background:var(--olive-d);color:var(--sand);overflow:hidden;min-height:min(92svh,860px);display:grid;isolation:isolate}
+  .hero .plane{position:absolute;inset:0;pointer-events:none;will-change:transform}
+  .hero .p-plate{background:url(../assets/wall-900.webp) 50% 40%/cover;filter:grayscale(1) contrast(1.1) brightness(.5);mix-blend-mode:luminosity;opacity:.35}
+  .hero .p-grid{background-image:linear-gradient(rgba(231,224,204,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(231,224,204,.08) 1px,transparent 1px);background-size:48px 48px}
+  .hero .p-word{display:grid;place-items:center;z-index:1}
+  .hero .p-word span{font:400 clamp(130px,30vw,470px)/.8 var(--stencil);color:var(--sand);opacity:.95;letter-spacing:-.01em;translate:0 -6%}
+  .hero .p-gun{z-index:2;display:grid;place-items:end end;padding-right:clamp(10px,9vw,160px)}
+  .hero .p-gun img{width:clamp(240px,30vw,460px);rotate:-62deg;translate:0 18%;filter:drop-shadow(0 28px 30px rgba(0,0,0,.45))}
+  .hero .p-badge{z-index:3}
+  .hero .p-badge img{position:absolute;right:clamp(14px,6vw,90px);top:clamp(70px,12vh,120px);width:clamp(96px,12vw,170px);rotate:12deg;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+  .hero-copy{position:relative;z-index:4;align-self:end;padding:0 var(--gut) clamp(28px,6vh,60px);display:grid;gap:16px;max-width:620px}
+  .hero-copy::before{content:"";position:absolute;inset:-40px -60px -10px -40px;z-index:-1;background:radial-gradient(ellipse at 20% 70%,rgba(34,39,26,.92),rgba(34,39,26,.6) 50%,transparent 75%)}
+  .hero-copy h1{font-size:clamp(32px,4.2vw,54px)}
+  .hero-copy p{color:#DAD3BD;max-width:38ch}
+  .hero-copy .row{display:flex;flex-wrap:wrap;gap:12px}
+  .stamp{display:inline-block;width:max-content;border:2px solid var(--blaze);color:var(--blaze);background:var(--olive-dd);text-transform:uppercase;font:600 12px/1 var(--mono);letter-spacing:.14em;padding:7px 10px;rotate:-2deg}
+  @media (max-width:700px){
+    .hero{min-height:88svh}
+    .hero .p-word{place-items:start center;padding-top:18vh}
+    .hero .p-word span{font-size:38vw}
+    .hero .p-gun{place-items:start end;padding-right:0}
+    .hero .p-gun img{width:62vw;rotate:-70deg;translate:12% 26vh}
+    .hero .p-badge img{top:auto;bottom:auto;right:auto;left:16px;top:74px;width:84px}
+  }
+
+  /* loadout table */
+  .loadout{padding:clamp(70px,9vw,120px) 0}
+  .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin-bottom:30px}
+  .head p{max-width:44ch;color:var(--ink-soft)}
+  .sheet{border-top:3px solid var(--ink)}
+  .item{display:grid;grid-template-columns:140px 1.1fr 1.6fr auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);position:relative}
+  .item img{width:140px;height:100px;object-fit:cover;border-radius:4px;filter:saturate(.9)}
+  .item h3{font-size:34px}
+  .item p{color:var(--ink-soft);font-size:16px}
+  .item .mono{display:block;margin-bottom:6px}
+  .item a{white-space:nowrap}
+  .item:hover{background:linear-gradient(90deg,transparent,rgba(75,85,48,.08),transparent)}
+  @media (max-width:820px){
+    .item{grid-template-columns:96px 1fr;gap:6px 16px}
+    .item img{width:96px;height:96px;grid-row:span 3}
+    .item h3{font-size:28px}
+    .item a{justify-self:start;min-height:44px;padding:0 14px;font-size:14px}
+  }
+
+  /* anatomy: pinned exploded view (signature) */
+  .anat{background:var(--olive-dd);color:var(--sand);height:430svh;position:relative}
+  .anat-stage{position:sticky;top:62px;height:calc(100svh - 62px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;padding:0 var(--gut);overflow:hidden}
+  .anat-intro{position:absolute;left:var(--gut);top:clamp(18px,4vh,40px);display:grid;gap:8px;max-width:640px}
+  .anat-intro h2{font-size:clamp(40px,5.6vw,80px)}
+  .anat-intro .mono{color:#A9A48E}
+  .rig{position:relative;width:min(100%,calc((100svh - 250px) * 1000 / 860));aspect-ratio:1000/860;margin-top:70px;justify-self:center}
+  .rig svg{width:100%;height:100%;overflow:visible}
+  .part{transition:none}
+  .part .fill{fill:#3B4228;stroke:#E7E0CC;stroke-width:2.2;stroke-linejoin:round}
+  .part .detail{fill:none;stroke:#E7E0CC;stroke-width:1.4;opacity:.75}
+  .part.hot .fill{fill:#55602F}
+  .part .tag-l{stroke:var(--blaze);stroke-width:1.4;opacity:var(--lab,0)}
+  .part .tag-t{font:600 15px var(--mono);fill:var(--blaze);letter-spacing:.06em;opacity:var(--lab,0);text-transform:uppercase}
+  .bb{fill:#F2EDE0;stroke:#8E8A76;stroke-width:1}
+  .bucking{fill:var(--blaze)}
+  .steps{list-style:none;padding:0;display:grid;gap:2px;margin-top:8vh;counter-reset:st}
+  .steps li{padding:12px 14px;border-left:3px solid #4A5237;opacity:.45;transition:opacity .3s,border-color .3s,background-color .3s}
+  .steps li.on{opacity:1;border-left-color:var(--blaze);background:rgba(231,224,204,.06)}
+  .steps b{display:block;font:400 22px/1.1 var(--stencil);text-transform:uppercase}
+  .steps span{display:block;font-size:14.5px;color:#CFC8B1;line-height:1.45}
+  .steps li:not(.on) span{display:none}
+  .anat-end{position:absolute;right:var(--gut);width:min(38%,440px);bottom:clamp(16px,4vh,36px);display:grid;justify-items:start;gap:12px;background:var(--olive-dd);padding-top:8px;opacity:var(--endo,0);translate:0 calc((1 - var(--endo,0)) * 16px)}
+  .anat-end p{font-weight:600;max-width:46ch}
+  @media (max-width:860px){
+    .anat{height:400svh}
+    .anat-stage{grid-template-columns:1fr;align-content:center;gap:0;padding-top:0}
+    .anat-intro{position:static;margin-bottom:2vh}
+    .anat-intro h2{font-size:42px}
+    .rig{margin-top:0}
+    .steps{margin-top:2vh;min-height:150px;align-content:start}
+    .steps li:not(.on){display:none}
+    .anat-end{position:static;margin-top:10px;width:auto;display:flex;flex-wrap:wrap;align-items:center}
+    .anat-end p{display:none}
+    .anat-stage{height:calc(100svh - 62px - 74px)}
+    .anat-intro .mono{display:none}
+    .anat-intro h2{font-size:36px}
+    .part .tag-t{font-size:24px}
+    .steps{min-height:120px}
+    .anat-end .btn{min-height:46px}
+  }
+
+  /* the shop */
+  .shop{padding:clamp(70px,9vw,120px) 0}
+  .shop-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:12px}
+  .shop-grid figure{margin:0;position:relative;border:2px solid var(--ink);background:var(--paper);padding:8px 8px 34px}
+  .shop-grid figure:first-child{grid-row:span 2}
+  .shop-grid img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .shop-grid figure:first-child img{aspect-ratio:auto;height:100%;max-height:820px}
+  .shop-grid figcaption{position:absolute;left:10px;bottom:9px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  @media (max-width:820px){.shop-grid{grid-template-columns:1fr 1fr}.shop-grid figure:first-child{grid-column:span 2;grid-row:auto}.shop-grid figure:first-child img{aspect-ratio:4/5}}
+
+  /* deliveries */
+  .reports{padding:clamp(70px,9vw,120px) 0;background:var(--olive);color:var(--sand)}
+  .reports .head p{color:#DAD3BD}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}}
+  .rep{background:var(--olive-d);border:1px solid #5E6A3D;border-radius:6px;overflow:hidden}
+  .rep button{all:unset;display:block;cursor:zoom-in;width:100%}
+  .rep button:focus-visible{outline:3px solid var(--blaze)}
+  .rep img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .rep div{padding:14px 16px 16px;display:grid;gap:4px}
+  .rep b{font:400 26px/1 var(--stencil);text-transform:uppercase}
+  .rep .mono{color:#B9B39C}
+
+  /* requisition close */
+  .req{padding:clamp(80px,10vw,140px) 0}
+  .req-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:start}
+  @media (max-width:900px){.req-grid{grid-template-columns:1fr}}
+  .slip{background:var(--paper);border:2px solid var(--ink);padding:clamp(20px,3vw,34px);display:grid;gap:16px;box-shadow:8px 8px 0 var(--olive-d);position:relative}
+  .slip::before{content:"REQUISITION";position:absolute;right:18px;top:-14px;background:var(--blaze);color:var(--blaze-ink);font:600 12px/1 var(--mono);letter-spacing:.16em;padding:7px 10px}
+  .slip h2{font-size:clamp(40px,5vw,66px)}
+  .slip label{display:grid;gap:6px;font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .slip select,.slip input{font:500 16px var(--text);min-height:48px;padding:10px 12px;border-radius:4px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+  .slip fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .slip legend{font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;width:100%}
+  .radio{display:inline-flex !important;align-items:center;gap:8px;grid-template-columns:none !important;border:1.5px solid var(--ink);border-radius:4px;padding:0 14px;min-height:46px;font:600 14px var(--text) !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer}
+  .radio:has(input:checked){background:var(--ink);color:var(--sand)}
+  .radio input{accent-color:var(--blaze);width:18px;height:18px;min-height:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){.two{grid-template-columns:1fr}}
+  .preview{font:500 14px/1.5 var(--mono);white-space:pre-wrap;background:var(--sand);border:1.5px dashed var(--ink-soft);padding:12px 14px;border-radius:4px}
+  .toast{font-weight:600;color:var(--olive);min-height:1em}
+  .toast:empty{display:none}
+  .hq{display:grid;gap:18px}
+  .hq dl{display:grid;gap:14px;border-top:3px solid var(--ink);padding-top:18px}
+  .hq dd{margin:2px 0 0;font-weight:600;font-size:18px}
+  .hq dd a{text-underline-offset:4px}
+  .hq .row{display:flex;flex-wrap:wrap;gap:10px}
+  .legal{font-size:14px;color:var(--ink-soft);border-left:3px solid var(--blaze);padding:6px 0 6px 12px;max-width:52ch}
+
+  footer{background:var(--olive-dd);color:#C9C3AE;padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  footer a{color:var(--sand)}
+
+  .dock{display:none}
+  @media (max-width:700px){
+    .dock{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--olive-dd);border-top:3px solid var(--blaze)}
+    .dock a{min-height:48px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;color:var(--sand);border:1.5px solid #6B7453}
+    .dock a:first-child{background:var(--blaze);color:var(--blaze-ink);border:0}
+    .dock svg{width:18px;height:18px}
+    footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  }
+
+  /* dialogs */
+  .msg{margin:auto;border:2px solid var(--ink);padding:0;border-radius:8px;width:min(420px,calc(100dvw - 24px));background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--olive-d)}
+  .msg:modal{overscroll-behavior:contain}
+  .msg::backdrop{background:rgba(28,30,22,.72)}
+  .msg-inner{padding:24px 22px 22px;display:grid;gap:12px}
+  .msg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .msg h2{font-size:36px}
+  .msg-head p{color:var(--ink-soft);font-size:14px;margin-top:6px}
+  .msg-close{width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:var(--sand);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+  .msg .btn{justify-content:center;width:100%}
+  .msg-note{font-size:14px;background:var(--sand);border-left:3px solid var(--blaze);border-radius:4px;padding:10px 12px;line-height:1.45;display:grid;gap:4px}
+  .msg-note-small{font-size:12px;color:var(--ink-soft)}
+  .msg-legal{font-size:12.5px;color:var(--ink-soft)}
+  .msg [hidden]{display:none}
+  @media (max-width:600px){
+    .msg:modal{margin:auto auto 0;width:100dvw;max-width:100dvw;border-radius:12px 12px 0 0;border-width:2px 0 0;box-shadow:none}
+    .msg-inner{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  }
+  .lightbox{margin:auto;padding:0;border:0;background:none;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:visible}
+  .lightbox::backdrop{background:rgba(20,22,15,.92)}
+  .lightbox img{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);width:auto;height:auto;border-radius:6px}
+  .lightbox button{position:absolute;top:10px;right:10px;z-index:1;width:46px;height:46px;border-radius:50%;border:0;background:var(--blaze);color:var(--blaze-ink);font-size:22px;font-weight:800;cursor:pointer}
+
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth}
+    @supports (animation-timeline: view()){
+      .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+      @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+      .item{animation:slide linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+      @keyframes slide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .anat{height:auto}
+    .anat-stage{position:static;height:auto;padding-block:60px}
+    .anat-intro{position:static}
+    .steps li{opacity:1}
+    .steps li:not(.on) span,.steps li:not(.on){display:block}
+    .anat-end{position:static;opacity:1;translate:none}
+  }
+</style>
+<!-- GoatCounter: counts visits and Message/Call/Book taps (dashboard: kenabuda.goatcounter.com) -->
+<script data-goatcounter="https://kenabuda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('a, button');
+  if (!el || !window.goatcounter || !window.goatcounter.count) return;
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').trim().toLowerCase();
+  var kind =
+    /^fb-messenger:|m\.me\/|messenger\.com/.test(href) ? 'Message' :
+    /^tel:/.test(href) ? 'Call' :
+    /^sms:/.test(href) ? 'Text' :
+    /wa\.me\//.test(href) ? 'WhatsApp' :
+    /google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google/.test(href) ? 'Directions' :
+    /shopee\.|lazada\./.test(href) ? 'Shop' :
+    /instagram\.com/.test(href) ? 'Instagram' :
+    /facebook\.com/.test(href) ? 'Facebook' :
+    /book|reserve|trial|inquire|inquiry/.test(text) ? 'Book' :
+    /^message|messenger/.test(text) ? 'Message' : '';
+  if (!kind) return;
+  var site = location.pathname.replace(/index\.html$/, '').replace(/^\/|\/$/g, '') || 'home';
+  var popup = el.closest('dialog') ? ' (popup)' : '';
+  window.goatcounter.count({ path: site + ': ' + kind + popup, title: text.slice(0, 60), event: true });
+}, true);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="topo" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Jeric Airsoft, back to top"><img src="../assets/logo-192.webp" alt="" width="38" height="38"><b>Jeric Airsoft</b></a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#loadout">Loadout</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#shop">The shop</a>
+      <a href="#reports">Deliveries</a>
+      <a href="#req">Order</a>
+    </nav>
+    <a class="btn btn-blaze" href="https://m.me/61560961873194" target="_blank" rel="noopener">Message to order</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero on-dark" id="hero" aria-label="Intro">
+    <div class="plane p-plate" data-depth="-.02"></div>
+    <div class="plane p-grid" data-depth="-.01"></div>
+    <div class="plane p-word" data-depth=".015" aria-hidden="true"><span>JERIC</span></div>
+    <div class="plane p-gun" data-depth=".045"><img src="../assets/cut-pistol.webp" alt="" width="645" height="1000" fetchpriority="high"></div>
+    <div class="plane p-badge" data-depth=".08"><img src="../assets/logo-512.webp" alt="Jeric Airsoft Hobby Shop logo" width="512" height="512"></div>
+    <div class="hero-copy">
+      <span class="stamp">Hobby Shop 2.0 · Davao City</span>
+      <h1>Field-ready airsoft, shipped from Davao.</h1>
+      <p>GBB pistols, rifles, BBs, gas, optics and upgrade parts. Message us for today's price and stock.</p>
+      <div class="row">
+        <a class="btn btn-blaze" href="https://m.me/61560961873194" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Message to order</a>
+        <a class="btn btn-line" href="#anatomy">How a GBB works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="loadout" id="loadout" aria-labelledby="lo-h">
+    <div class="wrap">
+      <div class="head rise">
+        <h2 id="lo-h">Loadout</h2>
+        <p>What's on the shelves. Stock moves fast and prices change, so ask before you come over.</p>
+      </div>
+      <div class="sheet">
+        <div class="item"><img src="../assets/pistol-black-500.webp" alt="Black GBB pistol" width="500" height="667" loading="lazy" style="object-position:50% 40%"><div><span class="mono">Sidearm</span><h3>GBB pistols</h3></div><p>Gas blowback hi-capas, 1911s and polymer-frame types. Boxed and test-ready at the counter.</p><a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="GBB pistols">Ask price</a></div>
+        <div class="item"><img src="../assets/rifle-tan-500.webp" alt="Tan airsoft rifle in its box" width="500" height="667" loading="lazy"><div><span class="mono">Primary</span><h3>AEG &amp; GBBR rifles</h3></div><p>Electric and gas blowback rifles in black, tan and olive, compact to full length.</p><a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="rifles (AEG and GBBR)">Ask price</a></div>
+        <div class="item"><img src="../assets/optics-900.webp" alt="Red dots and lights in the counter" width="900" height="314" loading="lazy"><div><span class="mono">Sights</span><h3>Optics &amp; lights</h3></div><p>Red dots, holographic sights and high-lumen tactical lights.</p><a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="optics and lights">Ask price</a></div>
+        <div class="item"><img src="../assets/bbs-gas-500.webp" alt="BB bags and green gas" width="500" height="667" loading="lazy" style="object-position:50% 25%"><div><span class="mono">Supply</span><h3>BBs &amp; gas</h3></div><p>0.23 g and 0.25 g BB bags, green gas and silicone lube.</p><a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="BBs and gas">Ask price</a></div>
+        <div class="item"><img src="../assets/parts-700.webp" alt="Pegboard of springs and upgrade kits" width="700" height="770" loading="lazy"><div><span class="mono">Workshop</span><h3>Parts &amp; upgrades</h3></div><p>Springs, upgrade kits, magazines and BB loaders.</p><a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="parts and upgrades">Ask price</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature: exploded view of a GBB pistol, driven by scroll -->
+  <section class="anat" id="anatomy" aria-labelledby="an-h">
+    <div class="anat-stage" id="anatStage">
+      <div class="anat-intro">
+        <span class="mono">Field manual · gas blowback</span>
+        <h2 id="an-h">Anatomy of a GBB</h2>
+      </div>
+      <div class="rig" role="img" aria-label="Diagram of a gas blowback airsoft pistol separating into its parts: slide, outer barrel, inner barrel with hop-up, recoil spring, frame, magazine with gas valve, and 6 mm BBs">
+        <svg viewBox="0 -200 1000 860" aria-hidden="true">
+          <!-- magazine (drops down) -->
+          <g class="part" data-part="5" data-dx="-50" data-dy="150" data-from=".62" data-to=".78">
+            <path class="fill" d="M300 300 L405 300 L378 560 L268 560 Z"/>
+            <path class="detail" d="M296 330 L402 330 M290 380 L397 380 M285 430 L392 430"/>
+            <rect class="fill" x="258" y="560" width="128" height="22" rx="4"/>
+            <circle class="bucking" cx="300" cy="571" r="6"/>
+            <line class="tag-l" x1="386" y1="571" x2="470" y2="600"/><text class="tag-t" x="476" y="606">Magazine · gas valve</text>
+          </g>
+          <!-- BBs (pop up out of the mag) -->
+          <g class="part" data-part="6" data-dx="-260" data-dy="-150" data-from=".80" data-to=".94">
+            <circle class="bb" cx="350" cy="288" r="9"/><circle class="bb" cx="372" cy="282" r="9"/><circle class="bb" cx="394" cy="288" r="9"/><circle class="bb" cx="361" cy="270" r="9"/><circle class="bb" cx="383" cy="268" r="9"/>
+            <line class="tag-l" x1="361" y1="298" x2="345" y2="318"/><text class="tag-t" x="330" y="340">6 mm BBs</text>
+          </g>
+          <!-- frame (stays) -->
+          <g class="part" data-part="4" data-dx="0" data-dy="0" data-from=".48" data-to=".6">
+            <path class="fill" d="M238 214 L868 214 L868 262 L560 262 L538 300 L500 310 L470 270 L430 270 L418 300 L398 580 L250 580 L285 300 L238 262 Z"/>
+            <path class="detail" d="M480 270 Q470 330 520 330 L540 300 M458 272 Q462 300 476 318"/>
+            <path class="detail" d="M600 230 L860 230 M600 244 L860 244"/>
+            <line class="tag-l" x1="520" y1="330" x2="600" y2="330"/><text class="tag-t" x="606" y="336">Frame · trigger</text>
+          </g>
+          <!-- recoil spring + guide (slides right/down) -->
+          <g class="part" data-part="3" data-dx="80" data-dy="160" data-from=".34" data-to=".48">
+            <path class="detail" style="opacity:1" d="M560 236 l10 -12 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 24 l10 -24 l10 12"/>
+            <rect class="fill" x="548" y="231" width="296" height="10" rx="5"/>
+            <line class="tag-l" x1="700" y1="241" x2="680" y2="275"/><text class="tag-t" x="520" y="300">Recoil spring · guide</text>
+          </g>
+          <!-- inner barrel + hop-up (slides out to the right and up) -->
+          <g class="part" data-part="2" data-dx="40" data-dy="-80" data-from=".20" data-to=".34">
+            <rect class="fill" x="320" y="176" width="540" height="12" rx="3"/>
+            <rect class="fill" x="292" y="166" width="54" height="32" rx="4"/>
+            <rect class="bucking" x="304" y="174" width="30" height="16" rx="3"/>
+            <line class="tag-l" x1="318" y1="166" x2="250" y2="120"/><text class="tag-t" x="80" y="114">Inner barrel · hop-up</text>
+          </g>
+          <!-- outer barrel -->
+          <g class="part" data-part="1" data-dx="60" data-dy="-150" data-from=".10" data-to=".22">
+            <rect class="fill" x="420" y="164" width="452" height="36" rx="6"/>
+            <rect class="fill" x="410" y="158" width="70" height="48" rx="5"/>
+            <line class="tag-l" x1="800" y1="164" x2="780" y2="140"/><text class="tag-t" x="700" y="132">Outer barrel</text>
+          </g>
+          <!-- slide (lifts first) -->
+          <g class="part" data-part="0" data-dx="0" data-dy="-250" data-from="0" data-to=".12">
+            <path class="fill" d="M232 118 L860 118 Q878 118 878 136 L878 212 L232 212 Z"/>
+            <rect class="fill" x="252" y="104" width="22" height="16" rx="2"/><rect class="fill" x="842" y="106" width="14" height="14" rx="2"/>
+            <path class="detail" d="M250 132 L250 200 M262 132 L262 200 M274 132 L274 200 M286 132 L286 200 M298 132 L298 200 M310 132 L310 200"/>
+            <rect class="detail" x="470" y="132" width="130" height="38" rx="3"/>
+            <line class="tag-l" x1="660" y1="118" x2="700" y2="78"/><text class="tag-t" x="706" y="74">Slide</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="steps" id="steps">
+        <li><b>Slide</b><span>Blows back on every shot from the gas, giving the kick GBB fans love.</span></li>
+        <li><b>Outer barrel</b><span>The metal or polymer shell you see at the muzzle. Mostly looks.</span></li>
+        <li><b>Inner barrel &amp; hop-up</b><span>The brass inner barrel sets accuracy. The rubber hop-up bucking adds backspin so BBs fly farther.</span></li>
+        <li><b>Recoil spring</b><span>Returns the slide after each shot. A common upgrade when the cycle feels weak.</span></li>
+        <li><b>Frame &amp; trigger</b><span>Grip, trigger group and rail. The part your hand knows.</span></li>
+        <li><b>Magazine &amp; gas valve</b><span>Holds both the gas and the BBs. Keep the valve clean and lubed.</span></li>
+        <li><b>6 mm BBs</b><span>0.20 to 0.25 g are the usual weights. Heavier BBs fly steadier.</span></li>
+      </ol>
+      <div class="anat-end">
+        <p>Need a spring, a bucking or an inner barrel? We stock upgrade parts and can check your unit.</p>
+        <a class="btn btn-blaze" href="https://m.me/61560961873194" target="_blank" rel="noopener" data-topic="upgrade parts">Ask about upgrades</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="head rise">
+        <h2 id="shop-h">The shop</h2>
+        <p>BLK 12 Lot 29, Samantha Homes, Bago Gallera, Davao City. A rifle wall, a full glass counter and a lot of BBs.</p>
+      </div>
+      <div class="shop-grid rise">
+        <figure><img src="../assets/wall-tall-900.webp" alt="Rifle wall and glass counter inside the shop" width="900" height="1135" loading="lazy"><figcaption>Rifle wall</figcaption></figure>
+        <figure><img src="../assets/counter-700.webp" alt="GBB pistols on stands in the glass counter" width="700" height="209" loading="lazy"><figcaption>Pistol counter</figcaption></figure>
+        <figure><img src="../assets/parts-700.webp" alt="Pegboard of parts and upgrade kits" width="700" height="770" loading="lazy"><figcaption>Parts board</figcaption></figure>
+        <figure><img src="../assets/bbs-shelf-900.webp" alt="Bags of 0.23 g and 0.25 g BBs on the bottom shelf" width="900" height="408" loading="lazy"><figcaption>BB shelf</figcaption></figure>
+        <figure><img src="../assets/optics-900.webp" alt="Optics and lights shelf" width="900" height="314" loading="lazy"><figcaption>Optics shelf</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reports" id="reports" aria-labelledby="rep-h">
+    <div class="wrap">
+      <div class="head rise">
+        <h2 id="rep-h">Deliveries</h2>
+        <p>"Salamat sa pag salig." Units recently picked up at the shop or shipped out across the country.</p>
+      </div>
+      <div class="cards">
+        <article class="rep rise"><button data-full="../assets/cust-5-900.webp"><img src="../assets/cust-5-560.webp" alt="Customers with the owner at the rifle wall" width="560" height="420" loading="lazy"></button><div><span class="mono">Shipped</span><b>Palawan</b></div></article>
+        <article class="rep rise"><button data-full="../assets/cust-2-900.webp"><img src="../assets/cust-2-560.webp" alt="Customer and the owner in the shop" width="560" height="420" loading="lazy"></button><div><span class="mono">Shipped</span><b>Baybay, Leyte</b></div></article>
+        <article class="rep rise"><button data-full="../assets/cust-4-900.webp"><img src="../assets/cust-4-560.webp" alt="Customer with his new unit" width="560" height="420" loading="lazy"></button><div><span class="mono">Shipped</span><b>Tago, Surigao del Sur</b></div></article>
+        <article class="rep rise"><button data-full="../assets/cust-3-900.webp"><img src="../assets/cust-3-560.webp" alt="Customer visiting the shop" width="560" height="420" loading="lazy"></button><div><span class="mono">Shipped</span><b>Don Carlos, Bukidnon</b></div></article>
+        <article class="rep rise"><button data-full="../assets/cust-6-900.webp"><img src="../assets/cust-6-560.webp" alt="A family visiting the shop" width="560" height="420" loading="lazy"></button><div><span class="mono">Shop visit</span><b>Toril, Davao City</b></div></article>
+        <article class="rep rise"><button data-full="../assets/cust-1-900.webp"><img src="../assets/cust-1-560.webp" alt="Customer and owner at the counter" width="560" height="420" loading="lazy"></button><div><span class="mono">Shop visit</span><b>Davao City</b></div></article>
+      </div>
+      <p class="mono" style="color:#B9B39C;margin-top:16px">Places from the shop's own thank-you posts. Photos are not matched to each place.</p>
+    </div>
+  </section>
+
+  <section class="req" id="req" aria-labelledby="req-h">
+    <div class="wrap req-grid">
+      <form class="slip" id="slip">
+        <h2 id="req-h">Fill out your order</h2>
+        <label>Looking for
+          <select name="cat">
+            <option>GBB pistol</option><option>Rifle (AEG / GBBR)</option><option>Optics &amp; lights</option><option>BBs &amp; gas</option><option>Parts &amp; upgrades</option><option>Not sure yet, need advice</option>
+          </select>
+        </label>
+        <label>Unit or details (optional)<input name="unit" autocomplete="off" placeholder="e.g. hi-capa, black, with extra mag"></label>
+        <fieldset>
+          <legend>Get it</legend>
+          <label class="radio"><input type="radio" name="get" value="pickup" checked> Pick up at the shop</label>
+          <label class="radio"><input type="radio" name="get" value="ship"> Ship to me</label>
+        </fieldset>
+        <div class="two">
+          <label id="cityRow" hidden>City / province<input name="city" autocomplete="address-level2"></label>
+          <label>Your name (optional)<input name="name" autocomplete="name"></label>
+        </div>
+        <div><span class="mono">Your message</span><p class="preview" id="slipPreview" aria-live="polite"></p></div>
+        <button class="btn btn-blaze" type="submit">Copy &amp; open Messenger</button>
+        <p class="toast" id="slipToast" role="status"></p>
+      </form>
+      <div class="hq">
+        <h2 style="font-size:clamp(40px,5vw,64px)">HQ</h2>
+        <dl>
+          <div><dt class="mono">Address</dt><dd>BLK 12 Lot 29, Samantha Homes, Bago Gallera, Davao City</dd></div>
+          <div><dt class="mono">Phone</dt><dd><a href="tel:+639351060518">0935 106 0518</a></dd></div>
+          <div><dt class="mono">Email</dt><dd><a href="mailto:jericbasmayor71@gmail.com">jericbasmayor71@gmail.com</a></dd></div>
+          <div><dt class="mono">Hours</dt><dd>Message us before you drop by.</dd></div>
+        </dl>
+        <div class="row">
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Samantha+Homes+Bago+Gallera+Davao+City" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener">Message</a>
+        </div>
+        <p class="legal">Airsoft replicas for sport and hobby use. Buyers must meet age and legal requirements.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Jeric Airsoft Hobby Shop 2.0 · Davao City. Concept website.</p>
+    <p><a href="../">See Option A</a> · <a href="https://www.facebook.com/profile.php?id=61560961873194" target="_blank" rel="noopener">Facebook page</a> · <a href="https://kendamin.github.io/" target="_blank" rel="noopener">Watermark by Ken Abuda</a></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="https://m.me/61560961873194" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>Message</a>
+  <a href="tel:+639351060518">Call</a>
+  <a href="#req">Order</a>
+</nav>
+
+<dialog class="msg" id="msgDialog" closedby="any" aria-labelledby="msg-title">
+  <div class="msg-inner">
+    <div class="msg-head">
+      <div><h2 id="msg-title">Message Jeric Airsoft</h2><p id="msgTopic">Ask for today's price, stock or shipping.</p></div>
+      <form method="dialog"><button class="msg-close" aria-label="Close">✕</button></form>
+    </div>
+    <!-- opens the Messenger app directly (phones only; shown by the script) -->
+    <a class="btn btn-blaze" id="msgApp" hidden href="fb-messenger://user-thread/61560961873194">Open Messenger app</a>
+    <a class="btn btn-line" href="https://m.me/61560961873194" target="_blank" rel="noopener">Message on Facebook</a>
+    <a class="btn btn-line" href="tel:+639351060518">Call 0935 106 0518</a>
+    <a class="btn btn-line" href="sms:+639351060518">Send a text</a>
+    <div class="msg-note" id="msgNote" hidden>
+      <p>See <strong>"Get the Messenger app"</strong>? Tap <strong>Open in Messenger</strong> below it instead.</p>
+      <p class="msg-note-small">Still not opening? Tap <strong>•••</strong> and choose <strong>Open in browser</strong>.</p>
+    </div>
+    <p class="msg-legal">Airsoft replicas for sport and hobby use. Buyers must meet age and legal requirements.</p>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" closedby="any" aria-label="Photo viewer">
+  <form method="dialog"><button aria-label="Close photo" autofocus>✕</button></form>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/topo.js" defer></script>
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Hero planes lean with the pointer (desktop) and drift apart on scroll
+  (() => {
+    if (still) return;
+    const hero = document.getElementById("hero"), planes = [...hero.querySelectorAll("[data-depth]")];
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    let mx = 0, my = 0, ax = 0, ay = 0, on = true, raf = 0;
+    if (fine) hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; });
+    hero.addEventListener("pointerleave", () => { mx = my = 0; });
+    const loop = () => {
+      ax += (mx - ax) * .08; ay += (my - ay) * .08;
+      const s = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+      planes.forEach(p => { const d = +p.dataset.depth; p.style.transform = `translate3d(${(-ax * d * 900).toFixed(1)}px, ${(-ay * d * 600 - s * d * 2600).toFixed(1)}px, 0)`; });
+      if (on) raf = requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { cancelAnimationFrame(raf); loop(); } }).observe(hero);
+  })();
+
+  // ---- Anatomy: each part separates over its own slice of the pinned scroll
+  (() => {
+    const sec = document.getElementById("anatomy"), stage = document.getElementById("anatStage");
+    const parts = [...sec.querySelectorAll(".part")], steps = [...document.querySelectorAll("#steps li")];
+    const clamp = v => Math.min(1, Math.max(0, v)), ease = t => 1 - Math.pow(1 - t, 3);
+    const order = [0, 1, 2, 3, 4, 5, 6];
+    const set = p => {
+      let active = 0;
+      parts.forEach(g => {
+        const a = +g.dataset.from, b = +g.dataset.to, k = ease(clamp((p - a) / (b - a)));
+        g.style.transform = `translate(${(+g.dataset.dx * k).toFixed(1)}px, ${(+g.dataset.dy * k).toFixed(1)}px)`;
+        g.style.setProperty("--lab", clamp((p - a) / (b - a) * 1.6 - .4).toFixed(2));
+        if (p >= a) active = Math.max(active, +g.dataset.part);
+        g.classList.toggle("hot", p >= a && p < b + .04);
+      });
+      steps.forEach((li, i) => li.classList.toggle("on", i === active));
+      stage.style.setProperty("--endo", clamp((p - .92) / .06).toFixed(2));
+    };
+    if (still) { set(1); steps.forEach(li => li.classList.add("on")); return; }
+    let on = false, raf = 0;
+    const tick = () => {
+      const r = sec.getBoundingClientRect();
+      set(clamp(-r.top / (r.height - innerHeight * .9)));
+      if (on) raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); tick(); }).observe(sec);
+    tick();
+  })();
+
+  // ---- Active tab follows the section in view
+  (() => {
+    const links = [...document.querySelectorAll(".tabs a")];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.getAttribute("href") === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  })();
+</script>
+</body>
+</html>
